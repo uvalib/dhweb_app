@@ -1,7 +1,8 @@
-FROM public.ecr.aws/docker/library/python:3.10.5-buster
+#FROM public.ecr.aws/docker/library/python:3.10.5-buster
+FROM public.ecr.aws/docker/library/python:3.10.22-slim
 
 # update the packages
-RUN apt-get -y update && apt-get -y upgrade && apt-get -y install nginx vim
+RUN apt-get -y update && apt-get -y upgrade && apt-get -y install nginx vim gcc g++
 
 # remove default nginx site
 RUN rm /etc/nginx/sites-enabled/default
